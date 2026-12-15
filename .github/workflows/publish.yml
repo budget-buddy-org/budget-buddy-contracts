@@ -59,7 +59,7 @@ jobs:
 
       - uses: budget-buddy-org/budget-buddy-workflows/.github/actions/setup-java@d420795830022b06f9580ceb7f0b888bd5a5ec61
       - uses: budget-buddy-org/budget-buddy-workflows/.github/actions/setup-node@d420795830022b06f9580ceb7f0b888bd5a5ec61
-      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c
 
       - name: Extract version from package.json
         id: version
