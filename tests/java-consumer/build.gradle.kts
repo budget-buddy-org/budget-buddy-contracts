@@ -3,7 +3,7 @@ plugins {
 }
 
 java {
-  toolchain.languageVersion = JavaLanguageVersion.of(25)
+  toolchain.languageVersion = JavaLanguageVersion.of(file("../../.java-version").readText().trim().toInt())
 }
 
 repositories {
