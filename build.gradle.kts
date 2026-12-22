@@ -16,7 +16,7 @@ dependencyLocking {
 
 java {
   toolchain {
-    languageVersion = JavaLanguageVersion.of(25)
+    languageVersion = JavaLanguageVersion.of(file(".java-version").readText().trim().toInt())
   }
   withSourcesJar()
 }

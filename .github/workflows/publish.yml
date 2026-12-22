@@ -26,7 +26,7 @@ jobs:
         with:
           ref: ${{ inputs.ref || github.ref }}
 
-      - uses: budget-buddy-org/budget-buddy-workflows/.github/actions/setup-node@aa3b68f9a553d900df2df09923b23d5f3b4c247a
+      - uses: budget-buddy-org/budget-buddy-workflows/.github/actions/setup-node@6b7cab58e3d04a6ee1fbd91b32291be33318d310
 
       - name: Extract version from package.json
         id: version
@@ -57,8 +57,8 @@ jobs:
         with:
           ref: ${{ inputs.ref || github.ref }}
 
-      - uses: budget-buddy-org/budget-buddy-workflows/.github/actions/setup-java@aa3b68f9a553d900df2df09923b23d5f3b4c247a
-      - uses: budget-buddy-org/budget-buddy-workflows/.github/actions/setup-node@aa3b68f9a553d900df2df09923b23d5f3b4c247a
+      - uses: budget-buddy-org/budget-buddy-workflows/.github/actions/setup-java@6b7cab58e3d04a6ee1fbd91b32291be33318d310
+      - uses: budget-buddy-org/budget-buddy-workflows/.github/actions/setup-node@6b7cab58e3d04a6ee1fbd91b32291be33318d310
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb
 
       - name: Extract version from package.json

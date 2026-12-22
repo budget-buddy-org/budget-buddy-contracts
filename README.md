@@ -35,7 +35,8 @@ The core of this project is the OpenAPI specification located in `specs/openapi.
 ## 🛠 Developer Guide
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) (v24.18+; CI uses v26 LTS)
+- Java from `.java-version` for Gradle, generation and publication checks
+- [Node.js](https://nodejs.org/) (v24.18+; CI uses the exact version in `.node-version`)
 - [pnpm](https://pnpm.io/) v12 — pinned via Corepack from the `packageManager` field; run `corepack enable` once
 
 ```bash
