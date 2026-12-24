@@ -50,7 +50,6 @@ pnpm install   # installs Spectral and openapi-generator-cli as devDeps
 | `pnpm run verify` | Runs the PR and release checks locally (requires Java 25): spec lint and validation, TypeScript generation and typechecking, and a Java publication consumer build. |
 | `pnpm run lint` | Lints the spec with Spectral (operationId, tags, descriptions, 500 responses). |
 | `pnpm run validate` | Checks the structural integrity of the OpenAPI document. |
-| `pnpm run mock` | Runs a Prism mock server locally at `http://localhost:4010`. |
 | `pnpm run generate` | Generates all clients (TS, Java, Swift) locally. |
 | `pnpm run generate:swift` | Regenerates the committed Swift sources under `Sources/BudgetBuddyContracts/`. |
 

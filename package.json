@@ -7,7 +7,6 @@
   "scripts": {
     "validate": "openapi-generator-cli validate -i specs/openapi.yaml",
     "lint": "spectral lint specs/openapi.yaml --ruleset .spectral.yaml",
-    "mock": "prism mock specs/openapi.yaml -p 4010",
     "generate:ts": "openapi-ts",
     "generate:java": "rm -rf generated/java/src/main/java && openapi-generator-cli generate -i specs/openapi.yaml -g spring -o generated/java -c config/spring-server.yaml",
     "generate:swift": "sh scripts/generate-swift.sh",
@@ -21,7 +20,6 @@
   "devDependencies": {
     "@hey-api/openapi-ts": "^0.99.0",
     "@openapitools/openapi-generator-cli": "^2.44.1",
-    "@stoplight/prism-cli": "5.16.0",
     "@stoplight/spectral-cli": "^6.17.1",
     "@typescript/native": "npm:typescript@7.0.2",
     "typescript": "npm:@typescript/typescript6@^6.0.2"

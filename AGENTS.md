@@ -23,7 +23,6 @@ pnpm install            # tooling (openapi-generator-cli, spectral)
 pnpm run verify         # PR and release checks: spec, TypeScript, Java publication
 pnpm run lint           # Spectral lint
 pnpm run validate       # structural validation
-pnpm run mock           # Prism mock server at http://localhost:4010
 pnpm run generate:ts    # → generated/typescript/
 pnpm run generate:java  # → generated/java/
 pnpm run generate:swift # → Sources/BudgetBuddyContracts/ (commit this)
