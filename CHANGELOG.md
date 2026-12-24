@@ -1,3 +1,18 @@
+## [8.0.0](https://github.com/budget-buddy-org/budget-buddy-contracts/compare/v7.0.3...v8.0.0) (2026-12-24)
+
+### ⚠ BREAKING CHANGES
+
+* **java:** Java consumers must switch from com.budgetbuddy to
+  com.budget.buddy for new releases.
+
+  Verified locally with `sh scripts/verify-java-publication.sh`. Confirm
+  Maven publication before migrating shared Gradle conventions and then
+  API and MCP.
+
+### Bug Fixes
+
+* **java:** align contracts Maven group with API and MCP ([#195](https://github.com/budget-buddy-org/budget-buddy-contracts/issues/195)) ([a0f09b7](https://github.com/budget-buddy-org/budget-buddy-contracts/commit/a0f09b7ff58bda17ee16dea4655c4ae58438ae5a))
+
 ## [7.0.3](https://github.com/budget-buddy-org/budget-buddy-contracts/compare/v7.0.2...v7.0.3) (2026-11-23)
 
 ### Bug Fixes
