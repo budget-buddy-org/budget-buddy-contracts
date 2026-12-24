@@ -14,7 +14,7 @@ plugins {
   `maven-publish`
 }
 
-group = "com.budgetbuddy"
+group = "com.budget.buddy"
 
 val manifest = JsonSlurper().parse(file("package.json")) as Map<*, *>
 
