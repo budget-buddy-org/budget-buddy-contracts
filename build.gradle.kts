@@ -1,10 +1,21 @@
+import com.github.gradle.node.pnpm.task.PnpmTask
+import groovy.json.JsonSlurper
+
 plugins {
+  id("com.github.node-gradle.node") version "7.1.0"
   `java-library`
   `maven-publish`
 }
 
 group = "com.budgetbuddy"
-version = providers.gradleProperty("artifactVersion").getOrElse("0.0.0-SNAPSHOT")
+
+val manifest = JsonSlurper().parse(file("package.json")) as Map<*, *>
+
+node {
+  download.set(true)
+  version.set(file(".node-version").readText().trim())
+  pnpmVersion.set(manifest["packageManager"].toString().substringAfter("@"))
+}
 
 repositories {
   mavenCentral()
@@ -21,13 +32,14 @@ java {
   withSourcesJar()
 }
 
-val generateJavaContracts = tasks.register<Exec>("generateJavaContracts") {
+val generateJavaContracts = tasks.register<PnpmTask>("generateJavaContracts") {
   group = "build"
   description = "Generate Java contracts from the OpenAPI specification."
   inputs.dir("specs")
   inputs.files("config/spring-server.yaml", "openapitools.json", "package.json", "pnpm-lock.yaml")
   outputs.dir("generated/java/src/main/java")
-  commandLine("env", "pnpm", "run", "generate:java")
+  dependsOn("pnpmInstall")
+  args.set(listOf("run", "generate:java"))
 }
 
 sourceSets {

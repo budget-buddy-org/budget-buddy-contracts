@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   policy:
-    uses: budget-buddy-org/budget-buddy-workflows/.github/workflows/consumer-policy.yml@355bb72a8105c2e65319d5fc75db2243d93e68d3
+    uses: budget-buddy-org/budget-buddy-workflows/.github/workflows/consumer-policy.yml@5ca19cbadfabea2edb721c6328ce82cd6b044198
 
   commitlint:
-    uses: budget-buddy-org/budget-buddy-workflows/.github/workflows/pr-title.yml@355bb72a8105c2e65319d5fc75db2243d93e68d3
+    uses: budget-buddy-org/budget-buddy-workflows/.github/workflows/pr-title.yml@5ca19cbadfabea2edb721c6328ce82cd6b044198
