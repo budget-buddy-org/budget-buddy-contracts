@@ -18,7 +18,6 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: budget-buddy-org/budget-buddy-workflows/.github/actions/setup-java@355bb72a8105c2e65319d5fc75db2243d93e68d3
-      - uses: budget-buddy-org/budget-buddy-workflows/.github/actions/setup-node@355bb72a8105c2e65319d5fc75db2243d93e68d3
-      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb
+      - uses: budget-buddy-org/budget-buddy-workflows/.github/actions/setup-gradle@e6ca838896cca8edb1f10f8a1d44e0be587ec3e0
+      - uses: budget-buddy-org/budget-buddy-workflows/.github/actions/setup-node@e6ca838896cca8edb1f10f8a1d44e0be587ec3e0
       - run: pnpm run verify

@@ -22,6 +22,5 @@ repositories {
 }
 
 dependencies {
-  val artifactVersion = providers.gradleProperty("artifactVersion").get()
-  implementation("com.budgetbuddy:budget-buddy-contracts:$artifactVersion")
+  implementation("com.budgetbuddy:budget-buddy-contracts:${project.version}")
 }

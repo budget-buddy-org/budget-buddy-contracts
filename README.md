@@ -90,7 +90,7 @@ Add to your `pom.xml` (requires Maven server credentials for GitHub Packages):
 </dependency>
 ```
 
-After installing the pnpm dependencies, run `./gradlew build` with Java 25 to generate and compile the Java contracts. Run `sh scripts/verify-java-publication.sh` to compile a consumer against the published Maven POM in an isolated local repository.
+Run `./gradlew build` with Java 25 to generate and compile the Java contracts. Gradle installs the pinned Node.js and pnpm versions for this build. Run `sh scripts/verify-java-publication.sh` to compile a consumer against the published Maven POM in an isolated local repository.
 
 The Java 25 JAR contains the generated Spring MVC interfaces, models, and supporting classes.
 Gradle and Maven consumers receive the Spring Framework modules, Jakarta Validation API,
@@ -112,6 +112,8 @@ chooses its Spring Boot starters and provides the servlet runtime.
    - creates the Git tag and GitHub Release
    - publishes the TypeScript client to GitHub Packages (npm)
    - publishes the Java Spring stubs to GitHub Packages (Maven)
+
+For a manual retry, select the existing release tag in the Publish workflow. Both packages require a stable `vX.Y.Z` tag matching `package.json` and the OpenAPI version.
 
 ### Commit message enforcement
 

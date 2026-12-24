@@ -4,17 +4,34 @@ on:
   release:
     types: [published]
   workflow_dispatch:
-    inputs:
-      ref:
-        description: "Tag or branch to publish from (e.g. v1.2.3)"
-        required: false
-        default: ""
 
 permissions:
   contents: read
 
 jobs:
+  verify-version:
+    if: github.ref_type == 'tag' && !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check release version
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || exit 1
+          version=${GITHUB_REF_NAME#v}
+          test "$(jq -r .version package.json)" = "$version"
+          test "$(yq '.info.version' specs/openapi.yaml)" = "$version"
+
+  publish-java:
+    needs: verify-version
+    permissions:
+      contents: read
+      packages: write
+    uses: budget-buddy-org/budget-buddy-workflows/.github/workflows/publish-gradle.yml@e6ca838896cca8edb1f10f8a1d44e0be587ec3e0
+
   publish-typescript:
+    needs: verify-version
     name: Publish TypeScript
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -24,51 +41,19 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.ref || github.ref }}
+          persist-credentials: false
 
-      - uses: budget-buddy-org/budget-buddy-workflows/.github/actions/setup-node@355bb72a8105c2e65319d5fc75db2243d93e68d3
-
-      - name: Extract version from package.json
-        id: version
-        run: echo "version=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
+      - uses: budget-buddy-org/budget-buddy-workflows/.github/actions/setup-node@e6ca838896cca8edb1f10f8a1d44e0be587ec3e0
 
       - name: Generate TypeScript client
         run: pnpm run generate:ts
 
       - name: Inject version into package manifest
         run: |
-          jq --arg v "${{ steps.version.outputs.version }}" '.version = $v' \
+          jq --arg v "${GITHUB_REF_NAME#v}" '.version = $v' \
             config/typescript-package.json > generated/typescript/package.json
 
       - name: Publish to GitHub Packages (npm)
         run: pnpm publish generated/typescript --no-git-checks
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-  publish-java:
-    name: Publish Java
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ inputs.ref || github.ref }}
-
-      - uses: budget-buddy-org/budget-buddy-workflows/.github/actions/setup-java@355bb72a8105c2e65319d5fc75db2243d93e68d3
-      - uses: budget-buddy-org/budget-buddy-workflows/.github/actions/setup-node@355bb72a8105c2e65319d5fc75db2243d93e68d3
-      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb
-
-      - name: Extract version from package.json
-        id: version
-        run: echo "version=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
-
-      - name: Publish to GitHub Packages (Maven)
-        run: >-
-          ./gradlew publishMavenJavaPublicationToGitHubPackagesRepository
-          -PartifactVersion=${{ steps.version.outputs.version }}
-        env:
-          GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
