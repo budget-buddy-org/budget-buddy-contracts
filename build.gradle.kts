@@ -1,6 +1,13 @@
 import com.github.gradle.node.pnpm.task.PnpmTask
 import groovy.json.JsonSlurper
 
+buildscript {
+  dependencies {
+    // Align the Node plugin's Jackson dependencies without changing the published library.
+    classpath(platform("com.fasterxml.jackson:jackson-bom:2.21.10"))
+  }
+}
+
 plugins {
   id("com.github.node-gradle.node") version "7.1.0"
   `java-library`
