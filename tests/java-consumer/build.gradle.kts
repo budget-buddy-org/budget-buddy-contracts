@@ -16,11 +16,11 @@ repositories {
         }
       }
     }
-    filter { includeGroup("com.budgetbuddy") }
+    filter { includeGroup("com.budget.buddy") }
   }
   mavenCentral()
 }
 
 dependencies {
-  implementation("com.budgetbuddy:budget-buddy-contracts:${project.version}")
+  implementation("com.budget.buddy:budget-buddy-contracts:${project.version}")
 }

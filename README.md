@@ -77,13 +77,13 @@ pnpm add @budget-buddy-org/budget-buddy-contracts
 With the GitHub Packages Maven repository configured, add the contracts to your Gradle build:
 
 ```kotlin
-implementation("com.budgetbuddy:budget-buddy-contracts:<version>")
+implementation("com.budget.buddy:budget-buddy-contracts:<version>")
 ```
 
 Add to your `pom.xml` (requires Maven server credentials for GitHub Packages):
 ```xml
 <dependency>
-    <groupId>com.budgetbuddy</groupId>
+    <groupId>com.budget.buddy</groupId>
     <artifactId>budget-buddy-contracts</artifactId>
     <version><!-- latest --></version>
 </dependency>

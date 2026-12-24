@@ -1,9 +1,9 @@
 # openapi-generator config for spring (server stubs)
 # Consumers: Java Spring Boot backend — implements the generated API interfaces
-# Published to GitHub Packages (Maven) as com.budgetbuddy:budget-buddy-contracts
+# Published to GitHub Packages (Maven) as com.budget.buddy:budget-buddy-contracts
 #
 # Coordinates in this config are for generated metadata. Gradle owns Maven publication.
-groupId: com.budgetbuddy
+groupId: com.budget.buddy
 artifactId: budget-buddy-contracts
 apiPackage: com.budget.buddy.budget_buddy_contracts.generated.api
 modelPackage: com.budget.buddy.budget_buddy_contracts.generated.model
