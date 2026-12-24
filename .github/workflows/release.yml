@@ -17,7 +17,7 @@ jobs:
   release:
     needs: validate
     if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry-run)
-    uses: budget-buddy-org/budget-buddy-workflows/.github/workflows/release.yml@5ca19cbadfabea2edb721c6328ce82cd6b044198
+    uses: budget-buddy-org/budget-buddy-workflows/.github/workflows/release.yml@e6ca838896cca8edb1f10f8a1d44e0be587ec3e0
     with:
       profile: contracts
       dry-run: ${{ github.event_name == 'workflow_dispatch' }}
