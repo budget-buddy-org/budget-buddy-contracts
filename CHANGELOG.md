@@ -408,7 +408,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - migrated package management from `npm` to `pnpm`
-- added local API mocking via Prism (`pnpm run mock`)
 - configured Dependabot for `pnpm` support (via `npm` ecosystem)
 - updated Node.js engine requirement to v24+ (LTS)
 - updated Java publish workflow to use Java 25 (LTS)
