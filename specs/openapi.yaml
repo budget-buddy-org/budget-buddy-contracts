@@ -692,7 +692,9 @@ components:
       required: true
       description: ISO 4217 three-letter currency code. Only transactions in this currency contribute to the response totals.
       schema:
-        $ref: "#/components/schemas/Currency"
+        # As on model fields, allOf keeps the string pattern off Java Currency parameters.
+        allOf:
+          - $ref: "#/components/schemas/Currency"
 
     page:
       name: page
@@ -843,6 +845,8 @@ components:
           allOf:
             - $ref: "#/components/schemas/TransactionType"
         currency:
+          # Spring AI infers an object for java.util.Currency unless the response declares its wire type.
+          x-field-extra-annotation: &currencySchema "@io.swagger.v3.oas.annotations.media.Schema(implementation = String.class)"
           description: ISO 4217 three-letter currency code.
           allOf:
             - $ref: "#/components/schemas/Currency"
@@ -968,6 +972,7 @@ components:
           allOf:
             - $ref: "#/components/schemas/Month"
         currency:
+          x-field-extra-annotation: *currencySchema
           description: ISO 4217 currency code echoed back from the request.
           allOf:
             - $ref: "#/components/schemas/Currency"
@@ -986,6 +991,7 @@ components:
           allOf:
             - $ref: "#/components/schemas/Month"
         currency:
+          x-field-extra-annotation: *currencySchema
           description: ISO 4217 currency code echoed back from the request.
           allOf:
             - $ref: "#/components/schemas/Currency"
@@ -1109,6 +1115,7 @@ components:
           allOf:
             - $ref: "#/components/schemas/Language"
         currency:
+          x-field-extra-annotation: *currencySchema
           description: Preferred currency as an ISO 4217 three-letter code.
           allOf:
             - $ref: "#/components/schemas/Currency"

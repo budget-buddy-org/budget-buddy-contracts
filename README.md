@@ -89,9 +89,13 @@ Add to your `pom.xml` (requires Maven server credentials for GitHub Packages):
 </dependency>
 ```
 
-Run `./gradlew build` with Java 25 to generate and compile the Java contracts. Gradle installs the pinned Node.js and pnpm versions for this build. Run `sh scripts/verify-java-publication.sh` to compile a consumer against the published Maven POM in an isolated local repository.
+Run `./gradlew build` with Java 25 to generate and compile the Java contracts. Gradle installs the pinned Node.js and pnpm versions for this build. Run `sh scripts/verify-java-publication.sh` to compile and run a consumer against the published Maven POM in an isolated local repository.
 
 The Java 25 JAR contains the generated Spring MVC interfaces, models, and supporting classes.
+
+Java models and summary query parameters use `java.util.Currency`. Pass `Currency.getInstance("EUR")` when constructing a request and use `getCurrencyCode()` where a string is needed. JSON and query values remain uppercase ISO 4217 strings.
+The compile-only Swagger annotation on currency response fields keeps Spring AI tool schemas aligned with Jackson string output.
+
 Gradle and Maven consumers receive the Spring Framework modules, Jakarta Validation API,
 JSpecify, and Jackson annotations used by the public contracts. The consuming application
 chooses its Spring Boot starters and provides the servlet runtime.

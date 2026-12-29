@@ -23,3 +23,5 @@ useRecords: true
 useSpringController: true
 annotationLibrary: none
 documentationProvider: none
+schemaMappings:
+  Currency: java.util.Currency
