@@ -47,6 +47,7 @@ Semver: **MAJOR** = breaking (removed endpoint, changed required field, renamed 
 
 - `openapi-ts.config.ts` — TypeScript generation (types + SDK + fetch client)
 - `config/spring-server.yaml`, `config/swift6.yaml` — Java/Swift generator options
+- The Spring generator maps `Currency` to `java.util.Currency`. Keep the `allOf` wrapper on currency query parameters so the generator omits string-only `@Pattern` constraints. The Java consumer verifies the published signatures and validation annotations.
 - `config/typescript-package.json` — `package.json` template for the published TS package
 - `build.gradle.kts`, `gradle.lockfile`, and `gradle/wrapper/` — Java 25 compilation and Maven publication; Gradle publishes the Java library component with its declared API dependencies
 - `openapitools.json` — pins openapi-generator 7.27.0 (needed for OAS 3.1 `type: [string, "null"]`)

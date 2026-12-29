@@ -65,6 +65,7 @@ dependencies {
 
   compileOnly(libs.jakarta.annotation)
   compileOnly(libs.jakarta.servlet)
+  compileOnly(libs.swagger.annotations)
 }
 
 publishing {

@@ -1,5 +1,5 @@
 plugins {
-  java
+  application
 }
 
 java {
@@ -22,5 +22,10 @@ repositories {
 }
 
 dependencies {
+  implementation(libs.swagger.annotations)
   implementation("com.budget.buddy:budget-buddy-contracts:${project.version}")
+}
+
+application {
+  mainClass.set("ContractsConsumer")
 }
