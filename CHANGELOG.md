@@ -1,3 +1,13 @@
+## [9.0.0](https://github.com/budget-buddy-org/budget-buddy-contracts/compare/v8.0.0...v9.0.0) (2026-12-29)
+
+### ⚠ BREAKING CHANGES
+
+* **java:** Java currency fields and summary query parameters now use java.util.Currency instead of String.
+
+### Features
+
+* **java:** generate typed ISO currency codes ([#196](https://github.com/budget-buddy-org/budget-buddy-contracts/issues/196)) ([31c7ab2](https://github.com/budget-buddy-org/budget-buddy-contracts/commit/31c7ab29bef1c102e45f9d7ebf7859527aec8f19))
+
 ## [8.0.0](https://github.com/budget-buddy-org/budget-buddy-contracts/compare/v7.0.3...v8.0.0) (2026-12-24)
 
 ### ⚠ BREAKING CHANGES
