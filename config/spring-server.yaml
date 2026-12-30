@@ -5,8 +5,8 @@
 # Coordinates in this config are for generated metadata. Gradle owns Maven publication.
 groupId: com.budget.buddy
 artifactId: budget-buddy-contracts
-apiPackage: com.budget.buddy.budget_buddy_contracts.generated.api
-modelPackage: com.budget.buddy.budget_buddy_contracts.generated.model
+apiPackage: com.budget.buddy.contracts.generated.api
+modelPackage: com.budget.buddy.contracts.generated.model
 interfaceOnly: true
 hideGenerationTimestamp: true
 useTags: true

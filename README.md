@@ -80,6 +80,11 @@ With the GitHub Packages Maven repository configured, add the contracts to your 
 implementation("com.budget.buddy:budget-buddy-contracts:<version>")
 ```
 
+The next major release moves generated Java APIs and models from
+`com.budget.buddy.budget_buddy_contracts.generated` to
+`com.budget.buddy.contracts.generated`. Update Java imports when upgrading; the Maven
+coordinates remain `com.budget.buddy:budget-buddy-contracts`.
+
 Add to your `pom.xml` (requires Maven server credentials for GitHub Packages):
 ```xml
 <dependency>
