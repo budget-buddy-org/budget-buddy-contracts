@@ -1,3 +1,13 @@
+## [10.0.0](https://github.com/budget-buddy-org/budget-buddy-contracts/compare/v9.0.0...v10.0.0) (2026-12-30)
+
+### ⚠ BREAKING CHANGES
+
+* **java:** align generated package namespace ([#198](https://github.com/budget-buddy-org/budget-buddy-contracts/issues/198))
+
+### Code Refactoring
+
+* **java:** align generated package namespace ([#198](https://github.com/budget-buddy-org/budget-buddy-contracts/issues/198)) ([205fd25](https://github.com/budget-buddy-org/budget-buddy-contracts/commit/205fd25252dcfa6740238f6395824372a16032be)), closes [#197](https://github.com/budget-buddy-org/budget-buddy-contracts/issues/197)
+
 ## [9.0.0](https://github.com/budget-buddy-org/budget-buddy-contracts/compare/v8.0.0...v9.0.0) (2026-12-29)
 
 ### ⚠ BREAKING CHANGES
